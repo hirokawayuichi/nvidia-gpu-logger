@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ============================================================================
 # ngl : NVIDIA GPU利用状況の記録・集計ツール（nvidia-smi を使用。NVIDIA社の公式ツールではありません）
-# バージョン    : 2.2
+# バージョン    : 2.3
 # Copyright     : Designed by Y.H., coded with Anthropic Claude, checked by OpenAI ChatGPT.
 # 動作環境      : bash / awk(gawk・mawk) / coreutils / flock（util-linux）/ nvidia-smi / systemd（Ubuntu・Rocky Linux 等の標準ツールのみ。インストールには root 権限が必要）
 #
@@ -46,7 +46,7 @@ fi
 # 未定義の変数を使ったらエラーで止める（変数名の打ち間違い防止）
 set -u
 # このツールのバージョン
-VERSION="2.2"
+VERSION="2.3"
 # root で実行中なら 1、一般ユーザーなら 0
 IS_ROOT=$([ "$(id -u)" -eq 0 ] && echo 1 || echo 0)
 # ログの既定の保存先（すべてのユーザーの利用をここに記録する。一般ユーザーも読める）

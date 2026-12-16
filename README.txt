@@ -1,6 +1,6 @@
 ================================================================================
  ngl  NVIDIA GPU Usage Logger  -  User Guide
- Version 2.2
+ Version 2.3
  Copyright: Designed by Y.H., coded with Anthropic Claude.
 ================================================================================
 
@@ -65,14 +65,27 @@ per month.
 To change the settings (section 11), edit the top of the script before
 installing.
 
-    sudo bash ngl install
+On the server, run these two commands in order:
+
+  1. Download ngl from GitHub (it is saved in the current directory)
+       curl -fsSLO https://raw.githubusercontent.com/hirokawayuichi/nvidia-gpu-logger/main/ngl
+     Without curl, wget does the same:
+       wget -qO ngl https://raw.githubusercontent.com/hirokawayuichi/nvidia-gpu-logger/main/ngl
+
+  2. Install
+       sudo bash ngl install
 
   - The script is copied to /usr/local/bin/ngl as the command "ngl".
+    After installing, you may delete the downloaded ngl (uninstall and
+    distclean run from the installed ngl).
   - It is registered and started as the systemd service "nvidia-gpu-logger".
   - Recording resumes automatically after a reboot.
   - Logs are stored in /var/log/NVIDIA-GPU-LOGGER/.
   - Usage by all users on the machine is recorded.
   - If you run it without sudo, it runs itself again with sudo.
+  - Piping the download straight into bash ("curl ... | sudo bash") does
+    not work, because ngl cannot then copy itself to /usr/local/bin. Always
+    download it as a file first.
 
 
 --------------------------------------------------------------------------------
@@ -339,7 +352,8 @@ Edit the "settings" part at the top of the script before installing.
 --------------------------------------------------------------------------------
 12. Updating and uninstalling
 --------------------------------------------------------------------------------
-[Update] Run the install command again with the new ngl:
+[Update] As when installing, download the new ngl and then install it:
+    curl -fsSLO https://raw.githubusercontent.com/hirokawayuichi/nvidia-gpu-logger/main/ngl
     sudo bash ngl install
   - Existing logs are kept.
   - If an update changes the output file format, existing files are not
